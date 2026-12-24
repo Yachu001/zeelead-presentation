@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zeelead: Proposed Business Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rum: #F8F7E6;
+      --timber: #152B23;
+      --twine: #C8A065;
+      --straw: #EDD2A2;
+      --vista: #84CDA7;
+      --vista-soft: rgba(132, 205, 167, 0.14);
+      --vista-tint: rgba(132, 205, 167, 0.22);
+      --vista-border: rgba(132, 205, 167, 0.55);
+      --cumin: #A54C2E;
+      --surface-card: #FFFFFF;
+      --surface-dark-card: rgba(255, 255, 255, 0.06);
+      --border-subtle: rgba(200, 160, 101, 0.34);
+      --border-dark: rgba(237, 210, 162, 0.22);
+      --shadow-soft: 0 12px 30px -18px rgba(21, 43, 35, 0.28);
+      --shadow-lift: 0 22px 46px -20px rgba(21, 43, 35, 0.36);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 56px;
+    }
+
+    body {
+      background: var(--rum);
+      color: var(--timber);
+      font: 15.5px/1.6 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--vista);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      height: 54px;
+      background: rgba(21, 43, 35, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 22px;
+      z-index: 40;
+    }
+
+    .logo {
+      flex: none;
+      display: block;
+      width: 96px;
+      height: 26px;
+      background: var(--rum);
+      -webkit-mask: url(data:image/png;base64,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) center/contain no-repeat;
+      mask: url(data:image/png;base64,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) center/contain no-repeat;
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      margin-left: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      padding: 4px 0;
+    }
+    nav::-webkit-scrollbar { display: none; }
+
+    nav a {
+      color: rgba(248, 247, 230, 0.78);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    nav a:hover, nav a.on {
+      color: var(--vista);
+      border-color: var(--vista);
+    }
+
+    #bar {
+      position: fixed;
+      top: 54px;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--twine), var(--straw), var(--vista));
+      transform-origin: left;
+      transform: scaleX(0);
+      z-index: 41;
+    }
+
+    /* Sections & Slides */
+    section, .hero {
+      min-height: calc(100vh - 54px);
+      display: flex;
+      align-items: center;
+      padding: 78px 22px 54px;
+      scroll-margin-top: 54px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1140px;
+      margin: auto;
+    }
+
+    .dark, .hero {
+      background: var(--timber);
+      color: var(--rum);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--vista);
+      margin-bottom: 10px;
+    }
+    .kicker::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: var(--vista);
+      border-radius: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(132, 205, 167, 0.2), transparent 70%),
+        var(--timber);
+    }
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      width: 55vmax;
+      height: 55vmax;
+      border-radius: 50%;
+      background: radial-gradient(rgba(132, 205, 167, 0.24), transparent 65%);
+      top: -22%;
+      left: -12%;
+      animation: float 13s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .hero::after {
+      background: radial-gradient(rgba(200, 160, 101, 0.18), transparent 65%);
+      top: 28%;
+      left: 58%;
+      animation-delay: -6s;
+    }
+    @keyframes float {
+      to { transform: translate(10vw, 8vh) scale(1.16); }
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero .logo {
+      width: min(460px, 78vw);
+      height: 116px;
+      margin: 8px auto 4px;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--straw);
+      font-weight: 600;
+    }
+    .hero-subline {
+      color: rgba(248, 247, 230, 0.78);
+      font-size: 14px;
+    }
+
+    /* Typography */
+    h1, h2, h3, b {
+      font-family: 'Space Grotesk', sans-serif;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      font-size: clamp(24px, 3.8vw, 42px);
+      margin: 16px 0 10px;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: clamp(26px, 3.8vw, 44px);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .sub {
+      opacity: 0.82;
+      margin-bottom: 24px;
+      max-width: 72ch;
+      font-size: 15px;
+    }
+    h3 {
+      margin: 10px 0 10px;
+      font-size: 18.5px;
+      font-weight: 700;
+    }
+    b {
+      display: block;
+      font-size: clamp(26px, 3.3vw, 38px);
+      color: var(--cumin);
+      font-variant-numeric: tabular-nums;
+    }
+    .dark b { color: var(--straw); }
+
+    .words {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+    }
+    .words span {
+      color: var(--timber);
+      background: var(--straw);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      padding: 6px 13px;
+      border-radius: 999px;
+    }
+    .words span.ice-pill {
+      background: var(--vista);
+      color: var(--timber);
+    }
+
+    /* Grids & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+    .flow { grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); }
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.two > article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    @media (max-width: 720px) {
+      .grid.two { grid-template-columns: 1fr; }
+      .grid.two > article:last-child:nth-child(odd) { grid-column: auto; }
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--twine);
+      border-radius: 16px;
+      padding: 18px 22px 22px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--vista);
+      box-shadow: var(--shadow-lift);
+    }
+    .dark .card {
+      background: var(--surface-dark-card);
+      border-color: var(--border-dark);
+      border-top-color: var(--twine);
+      box-shadow: none;
+    }
+    .dark .card:hover {
+      border-color: var(--vista-border);
+      box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Ice Green (Vista Blue) Highlight Cards */
+    .card.ice {
+      background: linear-gradient(180deg, var(--vista-tint), rgba(255, 255, 255, 0.94));
+      border-color: var(--vista-border);
+      border-top: 4px solid var(--vista);
+    }
+    .dark .card.ice {
+      background: linear-gradient(180deg, rgba(132, 205, 167, 0.16), rgba(132, 205, 167, 0.05));
+      border-color: var(--vista-border);
+      border-top: 4px solid var(--vista);
+    }
+    .card.ice b {
+      color: var(--timber);
+    }
+    .dark .card.ice b {
+      color: var(--vista);
+    }
+
+    small {
+      display: inline-block;
+      margin-left: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--timber);
+      background: var(--vista);
+      padding: 2px 9px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+    .dark small {
+      color: var(--vista);
+      background: rgba(132, 205, 167, 0.16);
+    }
+
+    ul { padding-left: 18px; }
+    li { margin: 6px 0; }
+    p { margin: 6px 0; }
+
+    .note {
+      font-size: 12.5px;
+      opacity: 0.76;
+      margin-top: 18px;
+      padding-left: 12px;
+      border-left: 2px solid var(--vista);
+    }
+    .big {
+      font-size: 17.5px;
+      font-weight: 600;
+      margin-top: 20px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--vista-soft);
+      border: 1px solid var(--vista-border);
+    }
+
+    /* Tables */
+    .scroll {
+      overflow-x: auto;
+      margin-top: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      box-shadow: var(--shadow-soft);
+    }
+    .dark .scroll {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--vista-border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(200, 160, 101, 0.25);
+    }
+    th {
+      background: var(--vista);
+      color: var(--timber);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+    }
+    tbody tr:hover td { background: var(--vista-soft); }
+    tbody tr.total-row td {
+      background: var(--vista-tint);
+      font-weight: 700;
+      border-top: 2px solid var(--timber);
+    }
+    .dark tbody tr.total-row td {
+      background: rgba(132, 205, 167, 0.18);
+      border-top-color: var(--vista);
+      color: var(--vista);
+    }
+
+    /* Programme Progress Line */
+    .line {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .line i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--twine), var(--vista));
+      transform-origin: left;
+    }
+
+    /* Org Chart */
+    .gm {
+      width: max-content;
+      margin: 0 auto 20px;
+      padding: 11px 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--vista), var(--straw));
+      color: var(--timber);
+      font-weight: 800;
+      font-size: 17px;
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+    }
+    details {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(237, 210, 162, 0.22);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 6px 0;
+      color: var(--vista);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    summary::after {
+      content: '−';
+      font-size: 16px;
+      color: var(--straw);
+      transition: transform 0.2s ease;
+    }
+    details:not([open]) summary::after { content: '+'; }
+
+    /* Donut & Controls */
+    .split {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 18px 0 22px;
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--vista-soft), var(--surface-card));
+      border: 1px solid var(--vista-border);
+      box-shadow: var(--shadow-soft);
+    }
+    #donut {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cumin) 0 50%, var(--twine) 0 75%, var(--vista) 0);
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: inset 0 0 0 1px rgba(21, 43, 35, 0.08);
+    }
+    #donut span {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: var(--rum);
+      display: grid;
+      place-content: center;
+      text-align: center;
+      font-size: 12px;
+      color: var(--timber);
+    }
+    .legend-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+      min-width: 220px;
+    }
+    .legend-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .legend-list li:hover { background: var(--vista-tint); }
+    .swatch { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+    .swatch.k1 { background: var(--cumin); }
+    .swatch.k2 { background: var(--twine); }
+    .swatch.k3 { background: var(--vista); }
+
+    #chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button.chip {
+      font: 600 12.5px/1 'Plus Jakarta Sans', sans-serif;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--vista-border);
+      background: var(--surface-card);
+      color: var(--timber);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    button.chip:hover { border-color: var(--timber); background: var(--vista-soft); }
+    button.chip[aria-pressed="true"] {
+      background: var(--vista);
+      color: var(--timber);
+      border-color: var(--timber);
+      font-weight: 700;
+    }
+
+    /* Monthly Funnel Bars */
+    .bars {
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+      height: 220px;
+      margin: 16px 0 12px;
+      padding: 18px 20px 10px;
+      border-radius: 16px;
+      background: rgba(132, 205, 167, 0.08);
+      border: 1px solid var(--vista-border);
+      font-variant-numeric: tabular-nums;
+    }
+    .bars > div {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+    }
+    .bars span { font-size: 12.5px; font-weight: 700; color: var(--vista); }
+    .bars i {
+      display: block;
+      width: 100%;
+      max-width: 84px;
+      background: linear-gradient(180deg, var(--vista), var(--twine));
+      border-radius: 8px 8px 0 0;
+      transform-origin: bottom;
+    }
+    .bars em {
+      font-style: normal;
+      font-size: 12px;
+      color: rgba(248, 247, 230, 0.85);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero::before, .hero::after { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#top" class="logo" aria-label="Zeelead"></a>
+    <nav aria-label="Presentation sections">
+      <a href="#concept">Concept</a>
+      <a href="#programme">Programme</a>
+      <a href="#proposition">Proposition</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#careers">Careers</a>
+      <a href="#fees">Fees</a>
+      <a href="#placement">Placement</a>
+      <a href="#salary">Salary</a>
+      <a href="#revenue">Revenue</a>
+      <a href="#org">Organisation</a>
+      <a href="#projection">Projection</a>
+      <a href="#manjeri">Coverage</a>
+      <a href="#team">Sales Plan</a>
+      <a href="#marketing">Marketing</a>
+    </nav>
+  </header>
+  <div id="bar" aria-hidden="true"></div>
+
+  <div class="hero slide" id="top">
+    <div class="wrap">
+      <p class="hero-eyebrow">Proposed business presentation</p>
+      <div class="logo" role="img" aria-label="Zeelead"></div>
+      <p class="hero-eyebrow">Institute of Advanced Learning</p>
+      <h1>An integrated learning-to-employment model</h1>
+      <p class="hero-subline">Business overview, programme model, fees, placement strategy</p>
+      <p class="words" aria-label="Key pillars">
+        <span>LEARN</span><span class="ice-pill">EARN</span><span>EXPERIENCE</span><span class="ice-pill">GRADUATE</span>
+      </p>
+    </div>
+  </div>
+
+  <section id="concept" class="slide">
+    <div class="wrap">
+      <div class="kicker">Business Concept</div>
+      <h2 class="r">A connected education and career ecosystem</h2>
+      <p class="sub r">Zeelead aims to connect professional learning, employment preparation and continued higher education.</p>
+      <div class="grid">
+        <article class="card ice r">
+          <h3>B2C | Direct learning</h3>
+          <ul>
+            <li>Offline programmes through Zeelead centres</li>
+            <li>Online programmes for remote learners</li>
+            <li>Direct student enrolment and fee collection</li>
+          </ul>
+        </article>
+        <article class="card r">
+          <h3>B2B | Franchise expansion</h3>
+          <ul>
+            <li>Partner-operated learning centres</li>
+            <li>Standardised academic and operating framework</li>
+            <li>Franchise-based expansion model</li>
+          </ul>
+        </article>
+        <article class="card r">
+          <h3>Tech</h3>
+          <ul>
+            <li>Mobile chip level training</li>
+            <li>Laptop chip level training</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="programme" class="dark slide">
+    <div class="wrap">
+      <div class="kicker">Programme Structure</div>
+      <h2 class="r">A 10-month professional learning journey</h2>
+      <p class="sub r">An 8-month course followed by 2 months of placement training.</p>
+      <div class="line" aria-hidden="true"><i></i></div>
+      <div class="grid">
+        <article class="card r">
+          <h3>Learn<small>8 months</small></h3>
+          <ul>
+            <li>Domain-focused curriculum</li>
+            <li>Practical assignments and projects</li>
+            <li>Professional and technical skill development</li>
+          </ul>
+        </article>
+        <article class="card ice r">
+          <h3>Prepare<small>2 months</small></h3>
+          <ul>
+            <li>Employability and workplace skills</li>
+            <li>Resume and interview preparation</li>
+            <li>Mock interviews and readiness assessment</li>
+          </ul>
+        </article>
+        <article class="card r">
+          <h3>Progress<small>After training</small></h3>
+          <ul>
+            <li>Placement assistance</li>
+            <li>Employment opportunity</li>
+            <li>Continue a distance degree alongside work</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note r">Programme outcomes depend on student performance, employer requirements and successful admission/completion of any separate degree programme.</p>
+    </div>
+  </section>
+
+  <section id="proposition" class="slide">
+    <div class="wrap">
+      <div class="kicker">Zeelead Proposition</div>
+      <h2 class="r">Learn. Earn. Experience. Graduate.</h2>
+      <p class="sub r">The intended model combines professional training, employment progression and continued education.</p>
+      <div class="grid flow">
+        <article class="card r"><h3>8 months</h3><p>Professional course</p></article>
+        <article class="card r"><h3>2 months</h3><p>Placement training</p></article>
+        <article class="card r"><h3>Up to 6 months</h3><p>Structured placement assistance</p></article>
+        <article class="card ice r"><h3>3-year goal</h3><p>Degree + diploma + work experience</p></article>
+      </div>
+      <p class="big r">Intended student outcome: a professional diploma, a distance degree, the opportunity to build around two years of work experience, and greater financial independence.</p>
+      <p class="note r">These are target outcomes, not guaranteed results. Degree enrolment, employment and experience depend on individual progress and external providers/employers.</p>
+    </div>
+  </section>
+
+  <section id="portfolio" class="dark slide">
+    <div class="wrap">
+      <div class="kicker">Learning Portfolio</div>
+      <h2 class="r">Initial focus: professional and career-oriented learning</h2>
+      <p class="sub r">The programme portfolio can be organised by domain. Confirmed course titles and the third initial domain can be inserted once finalised.</p>
+      <div class="grid">
+        <article class="card r">
+          <h3>Business</h3>
+          <ul>
+            <li>Business operations</li>
+            <li>Marketing and sales</li>
+            <li>Human resources</li>
+            <li>Logistics and supply chain</li>
+          </ul>
+        </article>
+        <article class="card ice r">
+          <h3>Finance</h3>
+          <ul>
+            <li>Accounting and taxation</li>
+            <li>Financial operations</li>
+            <li>Banking and financial services</li>
+            <li>Reporting and analysis</li>
+          </ul>
+        </article>
+        <article class="card r">
+          <h3>Tech</h3>
+          <ul>
+            <li>Mobile and computer chip level training</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="careers" class="slide">
+    <div class="wrap">
+      <div class="kicker">Career Pathways</div>
+      <h2 class="r">Potential career opportunities</h2>
+      <p class="sub r">Illustrative entry-level pathways for Business and Finance learners; final mapping should match the approved course syllabus.</p>
+      <div class="scroll r">
+        <table>
+          <thead>
+            <tr><th>Domain</th><th>Potential entry-level roles</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Business</strong></td><td>Business Development Executive, Operations Executive, HR / Recruitment Coordinator, Logistics Coordinator, Digital Marketing Executive</td></tr>
+            <tr><td><strong>Finance</strong></td><td>Accounts Assistant, Accounts Executive, GST / Tax Assistant, Banking Operations Associate, MIS / Reporting Executive</td></tr>
+            <tr><td><strong>Tech</strong></td><td>Mobile chip level training, laptop chip level training</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note r">Roles are indicative. Actual eligibility and hiring depend on skills, employer criteria, location and interview performance.</p>
+    </div>
+  </section>
+
+  <section id="fees" class="dark slide">
+    <div class="wrap">
+      <div class="kicker">Proposed Fee Structure</div>
+      <h2 class="r"><span data-n="111000" data-p="₹">₹1,11,000</span> per student</h2>
+      <p class="sub r">Proposed fee schedule based on the latest figures provided.</p>
+      <div class="scroll r">
+        <table>
+          <thead>
+            <tr><th>Fee component</th><th>Collection basis</th><th>Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Registration fee</td><td>At registration</td><td>₹1,000</td></tr>
+            <tr><td>In-class fee</td><td>In-class fee</td><td>₹19,000</td></tr>
+            <tr><td>Monthly fee</td><td>₹13,000 × 7 months</td><td>₹91,000</td></tr>
+            <tr class="total-row"><td>Total programme fee</td><td></td><td>₹1,11,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note r">The fee components total ₹1,11,000. Any university / distance-degree fee should be shown separately unless formally included.</p>
+    </div>
+  </section>
+
+  <section id="placement" class="slide">
+    <div class="wrap">
+      <div class="kicker">Placement Strategy</div>
+      <h2 class="r">2 months of training + 6 months of placement assistance</h2>
+      <p class="sub r">A structured interview-opportunity model with performance review and repeat support.</p>
+      <div class="grid">
+        <article class="card r">
+          <h3>Placement training | 2 months</h3>
+          <ul>
+            <li>Resume and profile development</li>
+            <li>Communication and workplace readiness</li>
+            <li>Technical revision and mock interviews</li>
+          </ul>
+        </article>
+        <article class="card ice r">
+          <h3>Placement assistance | 6 months</h3>
+          <ul>
+            <li>Target: 2 interview opportunities per month</li>
+            <li>Target: 12 opportunities per six-month cycle</li>
+            <li>Employer coordination and interview tracking</li>
+          </ul>
+        </article>
+        <article class="card r">
+          <h3>If not selected</h3>
+          <ul>
+            <li>Review interview performance and skill gaps</li>
+            <li>Provide additional preparation</li>
+            <li>Restart the assistance cycle under approved policy</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note r">The commitment is to structured assistance and interview opportunities, not guaranteed job offers or selection. Repeat-cycle duration, fees and eligibility require a formal policy.</p>
+    </div>
+  </section>
+
+  <section id="salary" class="dark slide">
+    <div class="wrap">
+      <div class="kicker">Expected Salary Benchmarks</div>
+      <h2 class="r">Expected salary benchmarks: Business &amp; Finance</h2>
+      <p class="sub r">Proposed monthly starting benchmarks by learner category.</p>
+      <div class="grid">
+        <article class="card r">
+          <h3>Plus Two students</h3>
+          <b data-n="10000" data-p="₹" data-s="+">₹10,000+</b>
+          <p>Expected entry-level monthly salary benchmark.</p>
+        </article>
+        <article class="card ice r">
+          <h3>Degree students</h3>
+          <b data-n="15000" data-p="₹" data-s="+">₹15,000+</b>
+          <p>Expected entry-level monthly salary benchmark.</p>
+        </article>
+        <article class="card r">
+          <h3>Working professionals</h3>
+          <p><strong>Current package + experience + upgraded skills</strong></p>
+          <p>Individual salary assessment based on target role and market.</p>
+        </article>
+      </div>
+      <p class="note r">These are proposed expectations, not guaranteed salaries. Actual compensation depends on role, location, employer, candidate capability and selection.</p>
+    </div>
+  </section>
+
+  <section id="revenue" class="slide">
+    <div class="wrap">
+      <div class="kicker">Revenue Model</div>
+      <h2 class="r">Direct student revenue with scalable expansion</h2>
+      <p class="sub r">B2C is the primary model; B2B franchise partnerships support future scale.</p>
+      <div class="grid">
+        <article class="card r">
+          <h3>B2C | Offline</h3>
+          <ul>
+            <li>Direct enrolments at owned centres</li>
+            <li>Programme fees</li>
+            <li>Advanced / specialised programmes</li>
+          </ul>
+        </article>
+        <article class="card ice r">
+          <h3>B2C | Online</h3>
+          <ul>
+            <li>Direct online enrolments</li>
+            <li>Live and recorded learning</li>
+            <li>Digital assessments and learner support</li>
+          </ul>
+        </article>
+        <article class="card r">
+          <h3>B2B | Franchise</h3>
+          <ul>
+            <li>Franchise / partner centre fees</li>
+            <li>Agreed revenue-sharing</li>
+            <li>Academic and operating support</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note r">Avoid double counting: online is a delivery channel within B2C, not a separate revenue stream for the same student fee.</p>
+    </div>
+  </section>
+
+  <section id="org" class="dark slide">
+    <div class="wrap">
+      <div class="kicker">Organisational Structure</div>
+      <h2 class="r">Organisational structure</h2>
+      <p class="sub r">Tap a team header to expand or collapse reporting lines.</p>
+      <div class="gm r">GM</div>
+      <div class="grid">
+        <article class="card r">
+          <h3>Marketing Manager</h3>
+          <details open>
+            <summary>Creative Team (Head)</summary>
+            <ul>
+              <li>Videographer / Video Editor</li>
+              <li>Content Creator / Writer</li>
+              <li>Graphic Designer</li>
+              <li>Social Media Manager</li>
+              <li>Performance Marketer</li>
+            </ul>
+          </details>
+          <details open>
+            <summary>Marketing Team</summary>
+            <ul>
+              <li>Branch Managers</li>
+              <li>Assistant Managers</li>
+              <li>Relationship Managers</li>
+              <li>Online Manager</li>
+            </ul>
+          </details>
+        </article>
+        <article class="card ice r">
+          <h3>Operations Manager</h3>
+          <details open>
+            <summary>Academics</summary>
+            <ul>
+              <li>Business HOD + Faculty</li>
+              <li>Tech HOD + Faculty</li>
+              <li>Finance HOD + Faculty</li>
+              <li>Common Faculty</li>
+              <li>Language Faculty</li>
+            </ul>
+          </details>
+          <details open>
+            <summary>Placement Manager</summary>
+            <ul>
+              <li>Placement Officer</li>
+              <li>Placement Executive</li>
+            </ul>
+          </details>
+          <details open><summary>HR Manager</summary></details>
+          <details open><summary>Student Care Manager</summary></details>
+        </article>
+        <article class="card r">
+          <h3>Finance Manager</h3>
+          <details open>
+            <summary>Accountant</summary>
+            <ul>
+              <li>Accountant Executive</li>
+            </ul>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projection" class="slide">
+    <div class="wrap">
+      <div class="kicker">Business Projection</div>
+      <h2 class="r">Business projection, 2027–2028</h2>
+      <p class="sub r">Branches, profit, investment and payback.</p>
+      <div class="grid">
+        <article class="card r">
+          <h3>2027</h3>
+          <p>Branches: 1 · Franchises: 0</p>
+          <p>Profit</p>
+          <b data-n="36.6" data-p="₹" data-s=" lakh" data-d="1">₹36.6 lakh</b>
+          <p>Investment</p>
+          <b data-n="2.4" data-p="₹" data-s=" Cr" data-d="1">₹2.4 Cr</b>
+          <p>ROI: 15% · Payback: within 6 years</p>
+        </article>
+        <article class="card ice r">
+          <h3>2028</h3>
+          <p>Branches: 3</p>
+          <p>Profit</p>
+          <b data-n="2.42" data-p="₹" data-s=" Cr" data-d="2">₹2.42 Cr</b>
+          <p>Total payback (ROI period)</p>
+          <b data-n="2.5" data-s=" years" data-d="1">2.5 years</b>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="manjeri" class="slide">
+    <div class="wrap">
+      <div class="kicker">Manjeri Coverage Plan</div>
+      <h2 class="r">Zeelead Manjeri Centre: 320 admissions, 2027</h2>
+      <p class="sub r">Target: 320 admissions (Tech 160, Finance 80, Management 80)</p>
+      <div class="split r">
+        <div id="donut" role="img" aria-label="Seat allocation: 50% Tech, 25% Finance, 25% Management">
+          <span><b id="donut-val" data-n="320">320</b><small id="donut-lbl" style="margin:0;background:none;padding:0;color:inherit;">admissions</small></span>
+        </div>
+        <ul class="legend-list">
+          <li data-focus="Tech · 160 seats (50%)"><span class="swatch k1"></span>Tech 160 (50%)</li>
+          <li data-focus="Finance · 80 seats (25%)"><span class="swatch k2"></span>Finance 80 (25%)</li>
+          <li data-focus="Management · 80 seats (25%)"><span class="swatch k3"></span>Management 80 (25%)</li>
+        </ul>
+      </div>
+      <h3 class="r">1. Coverage needed at 2% conversion</h3>
+      <p class="r">320 / 2% = 16,000 +2 students. Estimated requirement: about 68 schools within about 18-19 km.</p>
+      <div id="chips" class="r" role="group" aria-label="Coverage radius selector"></div>
+      <p id="reach" class="big" aria-live="polite"></p>
+      <div class="scroll r">
+        <table>
+          <thead>
+            <tr><th>Coverage</th><th>Schools</th><th>+2 students</th><th>Admissions at 2%</th><th>Conversion needed for 320</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0-5 km</td><td>9</td><td>1,565</td><td>31</td><td>20.45%</td></tr>
+            <tr><td>Up to 10 km</td><td>17</td><td>4,239</td><td>85</td><td>7.55%</td></tr>
+            <tr><td>Up to 15 km</td><td>45</td><td>10,230</td><td>205</td><td>3.13%</td></tr>
+            <tr class="total-row"><td>About 18-19 km (estimate)</td><td>about 68</td><td>16,000</td><td>320</td><td>2.00%</td></tr>
+            <tr><td>Up to 25 km</td><td>122</td><td>29,650</td><td>593</td><td>1.08%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note r">Estimate: 45 schools up to 15 km, plus about 23 schools averaging 252 students (the 15-25 km average) to add 5,770 students. Confirm with the school-wise list and distances. Planning up to 20 km gives a buffer.</p>
+    </div>
+  </section>
+
+  <section id="team" class="dark slide">
+    <div class="wrap">
+      <div class="kicker">Sales &amp; Conversion Plan</div>
+      <h2 class="r">Manpower: core sales team of 36</h2>
+      <p class="sub r">Roles, responsibilities and individual targets.</p>
+      <div class="scroll r">
+        <table>
+          <thead>
+            <tr><th>Role</th><th>No.</th><th>Responsibility</th><th>Individual target</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Marketing Manager</td><td>1</td><td>Strategy, monitoring, daily review</td><td>320 admissions overall</td></tr>
+            <tr><td>ASM</td><td>2</td><td>Lead 16 RMs each; weekly lead review</td><td>160 admissions each (about 8,000 students)</td></tr>
+            <tr><td>Relationship Manager</td><td>32</td><td>Calls, presentations, counselling, follow-up</td><td>10 admissions, 125 presentations, 30 calls a day; about 500 students</td></tr>
+            <tr><td>Online Incharge</td><td>1</td><td>Digital campaigns, enquiries, CRM</td><td>Pass enquiries to RMs the same day</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note r">Shared support (outside the 36): API Manager, Video Editor, Graphic Designer, Content Creator and an outsourced digital agency.</p>
+      <h3 class="r">3. Monthly conversion plan (admissions)</h3>
+      <div class="bars r" aria-label="Monthly admissions bar chart">
+        <div><span>0</span><i style="height:3px"></i><em>March</em></div>
+        <div><span>0</span><i style="height:3px"></i><em>April</em></div>
+        <div><span>40</span><i style="height:25%"></i><em>May</em></div>
+        <div><span>120</span><i style="height:75%"></i><em>June</em></div>
+        <div><span>160</span><i style="height:100%"></i><em>July</em></div>
+      </div>
+      <div class="scroll r">
+        <table>
+          <thead>
+            <tr><th>Month</th><th>Main action</th><th>Presentations</th><th>Admissions</th><th>Admissions per RM</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>March</td><td>First calls (+2 exam period)</td><td>480</td><td>0</td><td>0</td></tr>
+            <tr><td>April</td><td>Follow-ups, career seminars</td><td>800</td><td>0</td><td>0</td></tr>
+            <tr><td>May</td><td>Result-day campaign, counselling</td><td>960</td><td>40</td><td>1.25</td></tr>
+            <tr><td>June</td><td>Parent and fee counselling</td><td>960</td><td>120</td><td>3.75</td></tr>
+            <tr><td>July</td><td>Closing, referrals, daily review</td><td>800</td><td>160</td><td>5</td></tr>
+            <tr class="total-row"><td>Total</td><td></td><td>4,000</td><td>320</td><td>10</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="marketing" class="slide">
+    <div class="wrap">
+      <div class="kicker">Marketing Summary</div>
+      <h2 class="r">Marketing summary</h2>
+      <p class="sub r">Audience, zones, channels and campaigns.</p>
+      <div class="grid two">
+        <article class="card r">
+          <h3>Audience (18-30)</h3>
+          <p>+2 Science, Commerce, Humanities; graduates; parents</p>
+        </article>
+        <article class="card ice r">
+          <h3>Zones</h3>
+          <p><strong>Immediate:</strong> Manjeri, Nellikkuth, Pookkottur, Anakkayam.</p>
+          <p><strong>Expansion:</strong> Malappuram, Edavanna, Kizhisseri, Areacode, Kavannur.</p>
+          <p><strong>Extended (by school distance):</strong> Kondotty, Mankada, Wandoor, Vengara, Makkaraparamba</p>
+        </article>
+        <article class="card ice r">
+          <h3>Digital</h3>
+          <p>Instagram/Facebook, YouTube Shorts, Meta and search ads, SEO, WhatsApp (opted-in), webinars</p>
+        </article>
+        <article class="card r">
+          <h3>Offline</h3>
+          <p>Posters, branding, flyers, newspaper inserts, open house, referrals</p>
+        </article>
+        <article class="card r">
+          <h3>School campaigns</h3>
+          <p>Feb-Mar school visits; Apr seminars; May-Jun result desk and counselling; Jul-Nov college visits and workshops</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    const $$ = s => [...document.querySelectorAll(s)];
+    const chipsEl = document.getElementById('chips');
+    const reachEl = document.getElementById('reach');
+
+    // Interactive coverage radius chips
+    const rows = $$('#manjeri tbody tr').map(r => [...r.cells].map(c => c.textContent.trim()));
+    rows.forEach((r, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = r[0];
+      b.setAttribute('aria-pressed', 'false');
+      b.onclick = () => {
+        $$('#chips button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        reachEl.textContent = `${r[1]} schools, ${r[2]} students: ${r[3]} admissions at 2%. Conversion needed for 320: ${r[4]}.`;
+      };
+      chipsEl.appendChild(b);
+      if (i === 3) b.click();
+    });
+
+    // Donut legend hover/click readout
+    const donutVal = document.getElementById('donut-val');
+    const donutLbl = document.getElementById('donut-lbl');
+    $$('.legend-list li').forEach(li => {
+      const activate = () => {
+        const text = li.dataset.focus || '';
+        const [name, rest] = text.split(' · ');
+        if (donutVal && donutLbl && name) {
+          donutVal.textContent = name;
+          donutLbl.textContent = rest || 'seats';
+        }
+      };
+      li.addEventListener('mouseenter', activate);
+      li.addEventListener('click', activate);
+      li.addEventListener('mouseleave', () => {
+        if (donutVal && donutLbl) {
+          donutVal.textContent = '320';
+          donutLbl.textContent = 'admissions';
+        }
+      });
+    });
+
+    // Active nav spy
+    const slides = $$('.slide');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.id;
+        $$('nav a').forEach(a => a.classList.toggle('on', a.hash === '#' + id));
+        const activeLink = document.querySelector('nav a.on');
+        if (activeLink) activeLink.parentNode.scrollTo({ left: activeLink.offsetLeft - 180, behavior: 'smooth' });
+      });
+    }, { rootMargin: '-40% 0px -45%' });
+    slides.forEach(s => spy.observe(s));
+
+    // Keyboard slide navigation
+    addEventListener('keydown', e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      let idx = 0;
+      slides.forEach((el, i) => {
+        if (el.getBoundingClientRect().top < innerHeight * 0.45) idx = i;
+      });
+      const next = slides[idx + step];
+      if (next) next.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // GSAP animations with safe visibility guarantees
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.gsap && !reduced) {
+      gsap.registerPlugin(ScrollTrigger);
+      const triggerAt = el => ({ trigger: el, start: 'top 90%', once: true });
+
+      gsap.to('#bar', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: { scrub: 0.25, start: 0, end: 'max' }
+      });
+
+      gsap.from('.hero .wrap > *', {
+        y: 34,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.85,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      $$('.r').forEach(el => {
+        const isCard = el.matches('.card');
+        const idx = isCard ? [...el.parentNode.children].indexOf(el) : 0;
+        gsap.from(el, {
+          y: 28,
+          opacity: 0,
+          duration: 0.65,
+          delay: Math.min(idx * 0.08, 0.24),
+          ease: 'power2.out',
+          scrollTrigger: triggerAt(el),
+          clearProps: 'transform,opacity'
+        });
+      });
+
+      gsap.from('.line i', {
+        scaleX: 0,
+        ease: 'none',
+        scrollTrigger: { trigger: '#programme', start: 'top 70%', end: 'center 40%', scrub: true }
+      });
+
+      gsap.from('.bars i', {
+        scaleY: 0,
+        duration: 0.9,
+        stagger: 0.12,
+        ease: 'back.out(1.25)',
+        scrollTrigger: triggerAt('.bars'),
+        clearProps: 'transform'
+      });
+
+      gsap.from('#donut', {
+        rotate: -120,
+        scale: 0.82,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: triggerAt('#donut'),
+        clearProps: 'transform'
+      });
+
+      $$('[data-n]').forEach(el => {
+        const { n, p = '', s = '', d = 0 } = el.dataset;
+        const obj = { v: 0 };
+        gsap.to(obj, {
+          v: +n,
+          duration: 1.25,
+          ease: 'power2.out',
+          scrollTrigger: triggerAt(el),
+          onUpdate: () => {
+            el.textContent = p + obj.v.toLocaleString('en-IN', {
+              minimumFractionDigits: +d,
+              maximumFractionDigits: +d
+            }) + s;
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>
