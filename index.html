@@ -572,6 +572,32 @@
       html { scroll-behavior: auto; }
     }
   </style>
+<style>
+#org .wrap{max-width:1240px}
+.tree{--l:2px solid rgba(200,160,101,.8);text-align:center}
+.tree ul,.tree ol{list-style:none;margin:0;padding:0}.tree li{margin:0;min-width:0}
+.tree .node{display:block;width:100%;padding:9px 6px;border-radius:10px;border:1px solid rgba(237,210,162,.28);background:rgba(255,255,255,.06);color:#F8F7E6;font:500 12px/1.35 'Plus Jakarta Sans',sans-serif;transition:transform .2s,border-color .2s}
+.tree .node:hover{transform:translateY(-2px);border-color:#84CDA7}
+.tree .gm-node,.tree .mgr{width:max-content;max-width:100%;margin:auto;padding:12px 22px;font-weight:800;font-size:14px;color:#152B23}
+.tree .gm-node{background:#EDD2A2;padding:12px 48px}.tree .mgr{background:#C8A065}
+.tree .team{background:#84CDA7;color:#152B23;font-weight:800;min-height:52px;display:grid;place-content:center}
+.tree button.team{cursor:pointer}.tree button.team::after{content:'−';line-height:1}.tree button.team[aria-expanded=false]::after{content:'+'}
+.tree button[aria-expanded=false]+ol{display:none}
+.tree ul{display:flex;align-items:flex-start;position:relative;padding-top:22px}
+.tree ul>li{flex:1;position:relative;padding:22px 4px 0}
+.tree ul::before,.tree ul>li::after{content:'';position:absolute;top:0;left:50%;height:22px;border-left:var(--l)}
+.tree ul>li::before{content:'';position:absolute;top:0;left:0;right:0;border-top:var(--l)}
+.tree ul>li:first-child::before{left:50%}.tree ul>li:last-child::before{right:50%}.tree ul>li:only-child::before{display:none}
+.tree ol li{position:relative;padding-top:12px}.tree ol li::before{content:'';position:absolute;top:0;left:50%;height:12px;border-left:var(--l)}
+@media(max-width:979px){
+.tree{text-align:left}.tree .gm-node,.tree .mgr{margin:0}
+.tree ul{display:block;padding:0}.tree ul::before{display:none}
+.tree ul,.tree ol{margin-left:14px}
+.tree ul>li,.tree ol li{padding:10px 0 0 18px}
+.tree ul>li::before,.tree ol li::before{display:block!important;left:0!important;right:auto!important;top:0;height:32px;width:18px;border:0;border-left:var(--l);border-bottom:var(--l)}
+.tree ul>li::after,.tree ol li::after{content:'';display:block;position:absolute;left:0;top:0;bottom:0;height:auto;border-left:var(--l)}
+.tree li:last-child::after{display:none}}
+</style>
 </head>
 <body>
   <header>
@@ -870,63 +896,8 @@
     <div class="wrap">
       <div class="kicker">Organisational Structure</div>
       <h2 class="r">Organisational structure</h2>
-      <p class="sub r">Tap a team header to expand or collapse reporting lines.</p>
-      <div class="gm r">GM</div>
-      <div class="grid">
-        <article class="card r">
-          <h3>Marketing Manager</h3>
-          <details open>
-            <summary>Creative Team (Head)</summary>
-            <ul>
-              <li>Videographer / Video Editor</li>
-              <li>Content Creator / Writer</li>
-              <li>Graphic Designer</li>
-              <li>Social Media Manager</li>
-              <li>Performance Marketer</li>
-            </ul>
-          </details>
-          <details open>
-            <summary>Marketing Team</summary>
-            <ul>
-              <li>Branch Managers</li>
-              <li>Assistant Managers</li>
-              <li>Relationship Managers</li>
-              <li>Online Manager</li>
-            </ul>
-          </details>
-        </article>
-        <article class="card ice r">
-          <h3>Operations Manager</h3>
-          <details open>
-            <summary>Academics</summary>
-            <ul>
-              <li>Business HOD + Faculty</li>
-              <li>Tech HOD + Faculty</li>
-              <li>Finance HOD + Faculty</li>
-              <li>Common Faculty</li>
-              <li>Language Faculty</li>
-            </ul>
-          </details>
-          <details open>
-            <summary>Placement Manager</summary>
-            <ul>
-              <li>Placement Officer</li>
-              <li>Placement Executive</li>
-            </ul>
-          </details>
-          <details open><summary>HR Manager</summary></details>
-          <details open><summary>Student Care Manager</summary></details>
-        </article>
-        <article class="card r">
-          <h3>Finance Manager</h3>
-          <details open>
-            <summary>Accountant</summary>
-            <ul>
-              <li>Accountant Executive</li>
-            </ul>
-          </details>
-        </article>
-      </div>
+      <p class="sub r">Tap a team to show or hide its roles.</p>
+      <div class="tree r"><div class="node gm-node">GM</div><ul><li style="flex:2"><div class="node mgr">Marketing Manager</div><ul><li><button type="button" class="node team" aria-expanded="true">Creative Team (Head)</button><ol><li><div class="node">Videographer / Video Editor</div></li><li><div class="node">Content Creator / Writer</div></li><li><div class="node">Graphic Designer</div></li><li><div class="node">Social Media Manager</div></li><li><div class="node">Performance Marketer</div></li></ol></li><li><button type="button" class="node team" aria-expanded="true">Marketing Team</button><ol><li><div class="node">Branch Managers</div></li><li><div class="node">Assistant Managers</div></li><li><div class="node">Relationship Managers</div></li><li><div class="node">Online Manager</div></li></ol></li></ul></li><li style="flex:4"><div class="node mgr">Operations Manager</div><ul><li><button type="button" class="node team" aria-expanded="true">Academics</button><ol><li><div class="node">Business HOD + Faculty</div></li><li><div class="node">Tech HOD + Faculty</div></li><li><div class="node">Finance HOD + Faculty</div></li><li><div class="node">Common Faculty</div></li><li><div class="node">Language Faculty</div></li></ol></li><li><button type="button" class="node team" aria-expanded="true">Placement Manager</button><ol><li><div class="node">Placement Officer</div></li><li><div class="node">Placement Executive</div></li></ol></li><li><div class="node team">HR Manager</div></li><li><div class="node team">Student Care Manager</div></li></ul></li><li style="flex:1.15"><div class="node mgr">Finance Manager</div><ul><li><button type="button" class="node team" aria-expanded="true">Accountant</button><ol><li><div class="node">Accountant Executive</div></li></ol></li></ul></li></ul></div>
     </div>
   </section>
 
@@ -1218,5 +1189,6 @@
       });
     }
   </script>
+<script>document.querySelectorAll('.tree button').forEach(b=>b.onclick=()=>{b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');window.ScrollTrigger&&ScrollTrigger.refresh()});</script>
 </body>
 </html>
